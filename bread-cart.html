@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart — Loaf Royal</title>
+  <link rel="stylesheet" href="bread.css">
+  <style>
+    /* ── CART PAGE SPECIFIC ── */
+    .cart-page { padding: 48px 0 80px; }
+
+    .cart-page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: 6px;
+    }
+    .cart-page-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 40px;
+    }
+
+    /* Empty state */
+    .empty-cart {
+      text-align: center;
+      padding: 80px 20px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+    .empty-cart-icon {
+      font-size: 56px;
+      margin-bottom: 18px;
+      opacity: .5;
+    }
+    .empty-cart h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .empty-cart p {
+      font-size: 14px; color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    /* Layout */
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 28px;
+      align-items: start;
+    }
+    @media(max-width: 860px) {
+      .cart-layout { grid-template-columns: 1fr; }
+    }
+
+    /* ── CART ITEMS PANEL ── */
+    .cart-panel {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+    .cart-panel-head {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .cart-panel-head h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .cart-count-tag {
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      transition: background .15s;
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .cart-item:hover { background: var(--bg3); }
+
+    .cart-item-img {
+      width: 72px; height: 72px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid var(--border);
+      flex-shrink: 0;
+      background: var(--bg3);
+    }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-name {
+      font-size: 15px; font-weight: 700;
+      margin-bottom: 3px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .cart-item-unit {
+      font-size: 12px; color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .qty-row { display: flex; align-items: center; gap: 10px; }
+    .qty-btn {
+      width: 28px; height: 28px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 16px; font-weight: 700;
+      color: var(--text);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .qty-btn:hover { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .qty-n {
+      font-size: 15px; font-weight: 700;
+      min-width: 20px; text-align: center;
+    }
+
+    .cart-item-right { text-align: right; flex-shrink: 0; }
+    .cart-item-total {
+      font-size: 16px; font-weight: 800;
+      color: var(--accent); margin-bottom: 8px;
+    }
+    .remove-btn {
+      font-size: 11px; font-weight: 700;
+      color: var(--muted); background: none; border: none;
+      cursor: pointer; letter-spacing: .04em;
+      transition: color .2s; padding: 0;
+    }
+    .remove-btn:hover { color: #e53e3e; }
+
+    /* ── PRODUCTS TO ADD ── */
+    .add-more-panel {
+      margin-top: 24px;
+    }
+    .add-more-title {
+      font-size: 13px; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 16px;
+    }
+    .quick-add-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media(max-width: 500px) {
+      .quick-add-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .quick-add-card {
+      background: var(--bg2);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .quick-add-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 16px rgba(200,146,42,.15);
+      transform: translateY(-2px);
+    }
+    .quick-add-card img {
+      width: 100%; height: 80px;
+      object-fit: cover;
+      background: var(--bg3);
+      display: block;
+    }
+    .quick-add-body { padding: 8px 10px 10px; }
+    .quick-add-name {
+      font-size: 12px; font-weight: 700;
+      margin-bottom: 2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .quick-add-price {
+      font-size: 12px; font-weight: 800; color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .quick-add-btn {
+      width: 100%; padding: 5px;
+      font-size: 10px; font-weight: 800;
+      letter-spacing: .06em; text-transform: uppercase;
+      background: var(--text); color: #fff;
+      border: none; border-radius: 6px; cursor: pointer;
+      transition: background .2s;
+    }
+    .quick-add-btn:hover { background: var(--accent); }
+
+    /* ── ORDER FORM + SUMMARY PANEL ── */
+    .order-panel {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      position: sticky;
+      top: 76px;
+    }
+    .order-panel-head {
+      padding: 20px 24px;
+      background: var(--text);
+      color: #fff;
+    }
+    .order-panel-head h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px; font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .order-panel-head p {
+      font-size: 12px; color: rgba(255,255,255,.55);
+    }
+
+    .order-summary-items {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      max-height: 180px;
+      overflow-y: auto;
+    }
+    .order-summary-items::-webkit-scrollbar { width: 3px; }
+    .order-summary-items::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+    .order-sum-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding: 5px 0;
+      border-bottom: 1px dashed var(--border);
+      color: var(--muted);
+    }
+    .order-sum-row:last-child { border-bottom: none; }
+    .order-sum-row span:last-child { font-weight: 700; color: var(--text); }
+    .order-sum-empty {
+      font-size: 13px; color: var(--muted);
+      text-align: center; padding: 12px 0;
+      font-style: italic;
+    }
+
+    .order-total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .order-total-label { font-size: 14px; font-weight: 700; }
+    .order-total-val {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* form inside panel */
+    .order-form-wrap { padding: 18px 20px 24px; }
+    .order-form-wrap h4 {
+      font-size: 12px; font-weight: 800;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 14px;
+    }
+    .order-form-wrap .form-group { margin-bottom: 12px; }
+    .order-form-wrap .form-group label {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 5px; display: block;
+    }
+    .order-form-wrap .form-group input,
+    .order-form-wrap .form-group select,
+    .order-form-wrap .form-group textarea {
+      width: 100%; padding: 10px 12px;
+      background: var(--bg2);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px; color: var(--text);
+      outline: none;
+      transition: border-color .2s;
+      resize: none;
+      -webkit-appearance: none;
+    }
+    .order-form-wrap .form-group input:focus,
+    .order-form-wrap .form-group select:focus,
+    .order-form-wrap .form-group textarea:focus {
+      border-color: var(--accent);
+    }
+    .order-form-wrap .form-group select option { background: #fff; }
+
+    .send-wa-btn {
+      width: 100%;
+      padding: 14px;
+      margin-top: 4px;
+      background: #25D366;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px; font-weight: 800;
+      border: none; border-radius: 11px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: background .2s, transform .15s;
+    }
+    .send-wa-btn:hover { background: #1a9e4f; transform: scale(.99); }
+    .send-wa-btn:disabled {
+      background: #ccc; cursor: not-allowed; transform: none;
+    }
+    .send-wa-btn svg { flex-shrink: 0; }
+
+    .pod-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 9px;
+      padding: 11px 13px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #166534;
+      line-height: 1.6;
+    }
+    .pod-note-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed;
+      bottom: 28px; right: 28px; z-index: 9999;
+      background: var(--text); color: #fff;
+      font-size: 13px; font-weight: 600;
+      padding: 13px 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.2);
+      transform: translateY(60px); opacity: 0;
+      transition: all .35s cubic-bezier(.16,1,.3,1);
+      pointer-events: none; max-width: 280px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ── BACK TO TOP ── */
+    .back-top {
+      position: fixed; bottom: 28px; left: 28px; z-index: 500;
+      width: 40px; height: 40px; border-radius: 10px;
+      background: var(--text); color: #fff;
+      font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity .25s;
+      border: none; cursor: pointer;
+    }
+    .back-top.vis { opacity: 1; pointer-events: all; }
+    .back-top:hover { background: var(--accent); }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo">Loaf <span>Royal</span></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#buy">Buy Now</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+    <li><a href="bread-cart.html" class="active">Cart</a></li>
+  </ul>
+  <div class="nav-cart" title="Cart" onclick="location.href='bread-cart.html'">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <path d="M16 10a4 4 0 01-8 0"/>
+    </svg>
+  </div>
+  <a href="index.html#buy"><button class="nav-btn">Order Now</button></a>
+</nav>
+
+<!-- PAGE CONTENT -->
+<div class="wrap">
+  <div class="cart-page">
+    <h1 class="cart-page-title">Your Cart</h1>
+    <p class="cart-page-sub">Review your order, fill in your details, and send directly to us on WhatsApp.</p>
+
+    <!-- EMPTY STATE (shown when cart is empty) -->
+    <div class="empty-cart" id="emptyState">
+      <div class="empty-cart-icon"></div>
+      <h3>Your cart is empty</h3>
+      <p>Add some freshly baked bread and come back here!</p>
+      <a href="index.html#buy" class="btn-primary">Browse Products</a>
+    </div>
+
+    <!-- CART LAYOUT (shown when cart has items) -->
+    <div class="cart-layout" id="cartLayout" style="display:none">
+
+      <!-- LEFT: items + add more -->
+      <div>
+        <!-- Cart items -->
+        <div class="cart-panel">
+          <div class="cart-panel-head">
+            <h3>Items in Cart</h3>
+            <span class="cart-count-tag" id="itemCountTag">0 items</span>
+          </div>
+          <div id="cartItemsList">
+            <!-- populated by JS -->
+          </div>
+        </div>
+
+        <!-- Add More -->
+        <div class="add-more-panel">
+          <div class="add-more-title">Add More to Your Order</div>
+          <div class="quick-add-grid" id="quickAddGrid">
+            <!-- populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: summary + form -->
+      <div>
+        <div class="order-panel">
+          <div class="order-panel-head">
+            <h3>Complete Your Order</h3>
+            <p>Fill the form below and send to WhatsApp</p>
+          </div>
+
+          <!-- Order summary mini -->
+          <div class="order-summary-items" id="orderSummaryItems">
+            <div class="order-sum-empty">Your cart is empty</div>
+          </div>
+
+          <!-- Total -->
+          <div class="order-total-row">
+            <span class="order-total-label">Total</span>
+            <span class="order-total-val" id="orderTotal">₦0</span>
+          </div>
+
+          <!-- Customer form -->
+          <div class="order-form-wrap">
+            <h4>Your Details</h4>
+
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="custName" placeholder="e.g. Adebayo Olamide" required>
+            </div>
+
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" id="custPhone" placeholder="e.g. 08012345678" required>
+            </div>
+
+            <div class="form-group">
+              <label>Delivery Address *</label>
+              <input type="text" id="custAddress" placeholder="Your delivery address" required>
+            </div>
+
+            <div class="form-group">
+              <label>Delivery Time</label>
+              <select id="custTime">
+                <option value="As soon as possible">As soon as possible</option>
+                <option value="Morning (7am – 11am)">Morning (7am – 11am)</option>
+                <option value="Afternoon (12pm – 4pm)">Afternoon (12pm – 4pm)</option>
+                <option value="Evening (5pm – 8pm)">Evening (5pm – 8pm)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Note (optional)</label>
+              <textarea id="custNote" rows="2" placeholder="Any special request..."></textarea>
+            </div>
+
+            <button class="send-wa-btn" id="sendWaBtn" onclick="sendToWhatsApp()">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+              Send Order on WhatsApp
+            </button>
+
+            <div class="pod-note">
+              <span class="pod-note-icon"></span>
+              <span><strong>Pay on Delivery</strong> — No payment needed now. Pay cash when your fresh bread arrives at your door.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Loaf <span>Royal</span></div>
+      <p class="footer-tagline">Freshly baked daily with love and the finest ingredients — delivered straight to your door.</p>
+      <div class="footer-social">
+        <a href="tel:+2347068923676"><img src="a.png" alt="Phone"></a>
+        <a href="https://wa.me/2347068923676" target="_blank"><img src="b.png" alt="WhatsApp"></a>
+        <a href="#"><img src="c.png" alt="Instagram"></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="bread.html">Home</a></li>
+        <li><a href="bread.html#buy">All Breads</a></li>
+        <li><a href="bread-cart.html">Cart</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Info</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html">Contact Us</a></li>
+        <li><a href="https://wa.me/2347068923676" target="_blank">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">Loaf Royal &copy; 2025 &mdash; All rights reserved</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+  const WA_NUMBER = '2347068923676';
+  const CART_KEY  = 'loaf_cart';
+
+  const ALL_PRODUCTS = [
+    { id:1,  name:'Butter Bread',      price:800,  img:'1.png'  },
+    { id:2,  name:'Chocolate Bread',   price:1000, img:'2.png'  },
+    { id:3,  name:'Coconut Bread',     price:800,  img:'3.png'  },
+    { id:4,  name:'Special Bread',     price:1000, img:'4.png'  },
+    { id:5,  name:'Sandwich Loaf',     price:900,  img:'5.png'  },
+    { id:6,  name:'Garlic Herb Bread', price:950,  img:'6.png'  },
+    { id:7,  name:'Braided Bread',     price:1200, img:'7.png'  },
+    { id:8,  name:'Banana Bread',      price:1000, img:'8.png'  },
+    { id:9,  name:'Whole Wheat Loaf',  price:900,  img:'9.png'  },
+    { id:10, name:'Raisin Bread',      price:850,  img:'10.png' },
+    { id:11, name:'Sourdough Loaf',    price:1100, img:'11.png' },
+  ];
+
+  /* ── STORAGE ── */
+  function getCart() {
+    try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); }
+    catch(e) { return []; }
+  }
+  function saveCart(cart) {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    renderPage();
+  }
+
+  /* price always as number */
+  function toNum(v) {
+    if (typeof v === 'number') return v;
+    return parseFloat(String(v).replace(/[^0-9.]/g,'')) || 0;
+  }
+
+  /* ── INDEX-BASED QTY + REMOVE (no name/id matching bugs) ── */
+  function qtyUp(idx) {
+    const cart = getCart();
+    if (!cart[idx]) return;
+    cart[idx].qty = (cart[idx].qty || 1) + 1;
+    saveCart(cart);
+  }
+  function qtyDown(idx) {
+    const cart = getCart();
+    if (!cart[idx]) return;
+    cart[idx].qty = Math.max(1, (cart[idx].qty || 1) - 1);
+    saveCart(cart);
+  }
+  function removeItem(idx) {
+    const cart = getCart();
+    cart.splice(idx, 1);
+    saveCart(cart);
+    showToast('Item removed');
+  }
+
+  /* ── ADD BY PRODUCT ID (quick-add grid) ── */
+  function addById(productId) {
+    const product = ALL_PRODUCTS.find(p => p.id === productId);
+    if (!product) return;
+    const cart = getCart();
+    const existing = cart.find(i => i.id === productId);
+    if (existing) {
+      existing.qty = (existing.qty || 1) + 1;
+    } else {
+      cart.push({ id: product.id, name: product.name, price: product.price, img: product.img, qty: 1 });
+    }
+    saveCart(cart);
+    showToast('✓ ' + product.name + ' added!');
+  }
+
+  function getTotal(cart) {
+    return cart.reduce((s, i) => s + toNum(i.price) * (i.qty || 1), 0);
+  }
+
+  /* ── RENDER ── */
+  function renderPage() {
+    const cart = getCart();
+    const emptyState = document.getElementById('emptyState');
+    const cartLayout = document.getElementById('cartLayout');
+
+    if (cart.length === 0) {
+      emptyState.style.display = 'block';
+      cartLayout.style.display = 'none';
+      return;
+    }
+    emptyState.style.display = 'none';
+    cartLayout.style.display = 'grid';
+
+    renderCartItems(cart);
+    renderOrderSummary(cart);
+    renderQuickAdd(cart);
+    document.getElementById('orderTotal').textContent = '₦' + getTotal(cart).toLocaleString();
+  }
+
+  function renderCartItems(cart) {
+    const totalQty = cart.reduce((s, i) => s + (i.qty || 1), 0);
+    document.getElementById('itemCountTag').textContent =
+      totalQty + ' item' + (totalQty === 1 ? '' : 's');
+
+    document.getElementById('cartItemsList').innerHTML = cart.map((item, idx) => {
+      const price = toNum(item.price);
+      const qty   = item.qty || 1;
+      const img   = item.img || item.image || '';
+      return `
+        <div class="cart-item">
+          <img class="cart-item-img" src="${img}" alt="${item.name}"
+               onerror="this.style.background='var(--bg3)';this.removeAttribute('src')">
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-unit">₦${price.toLocaleString()} each</div>
+            <div class="qty-row">
+              <button class="qty-btn" onclick="qtyDown(${idx})">−</button>
+              <span class="qty-n">${qty}</span>
+              <button class="qty-btn" onclick="qtyUp(${idx})">+</button>
+            </div>
+          </div>
+          <div class="cart-item-right">
+            <div class="cart-item-total">₦${(price * qty).toLocaleString()}</div>
+            <button class="remove-btn" onclick="removeItem(${idx})">REMOVE</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function renderOrderSummary(cart) {
+    document.getElementById('orderSummaryItems').innerHTML = cart.map(i => {
+      const price = toNum(i.price);
+      const qty   = i.qty || 1;
+      return `<div class="order-sum-row">
+        <span>${i.name} × ${qty}</span>
+        <span>₦${(price * qty).toLocaleString()}</span>
+      </div>`;
+    }).join('');
+  }
+
+  function renderQuickAdd(cart) {
+    const inCartIds = cart.map(i => i.id);
+    let toShow = ALL_PRODUCTS.filter(p => !inCartIds.includes(p.id));
+    if (toShow.length === 0) toShow = ALL_PRODUCTS;
+    toShow = toShow.slice(0, 6);
+
+    document.getElementById('quickAddGrid').innerHTML = toShow.map(p => `
+      <div class="quick-add-card">
+        <img src="${p.img}" alt="${p.name}" onerror="this.style.background='var(--bg3)';this.removeAttribute('src')">
+        <div class="quick-add-body">
+          <div class="quick-add-name">${p.name}</div>
+          <div class="quick-add-price">₦${p.price.toLocaleString()}</div>
+          <button class="quick-add-btn" onclick="addById(${p.id})">+ Add</button>
+        </div>
+      </div>`
+    ).join('');
+  }
+
+  /* ── WHATSAPP ── */
+  function sendToWhatsApp() {
+    const cart = getCart();
+    if (cart.length === 0) { showToast('Your cart is empty!'); return; }
+
+    const name    = document.getElementById('custName').value.trim();
+    const phone   = document.getElementById('custPhone').value.trim();
+    const address = document.getElementById('custAddress').value.trim();
+    const time    = document.getElementById('custTime').value;
+    const note    = document.getElementById('custNote').value.trim();
+
+    if (!name)    { highlight('custName',    'Please enter your name');    return; }
+    if (!phone)   { highlight('custPhone',   'Please enter your phone');   return; }
+    if (!address) { highlight('custAddress', 'Please enter your address'); return; }
+
+    const lines = cart.map(i => {
+      const p = toNum(i.price), q = i.qty || 1;
+      return `  • ${i.name} × ${q} = ₦${(p * q).toLocaleString()}`;
+    }).join('\n');
+
+    const msg =
+` *NEW ORDER — Loaf Royal*
+
+ *Name:* ${name}
+ *Phone:* ${phone}
+ *Address:* ${address}
+ *Delivery Time:* ${time}
+${note ? ` *Note:* ${note}` : ''}
+
+ *ORDER ITEMS:*
+${lines}
+
+ *Total: ₦${getTotal(cart).toLocaleString()}*
+ *Payment:* Pay on Delivery
+
+Thank you! Please confirm my order `;
+
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    showToast('Opening WhatsApp ✓');
+  }
+
+  function highlight(id, msg) {
+    const el = document.getElementById(id);
+    el.style.borderColor = '#e53e3e';
+    el.focus();
+    showToast('⚠ ' + msg);
+    setTimeout(() => el.style.borderColor = '', 2500);
+  }
+
+  /* ── TOAST ── */
+  let _tt;
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(_tt);
+    _tt = setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  /* ── BACK TO TOP ── */
+  window.addEventListener('scroll', () => {
+    document.getElementById('backTop').classList.toggle('vis', window.scrollY > 300);
+  });
+
+  /* ── INIT ── */
+  document.addEventListener('DOMContentLoaded', renderPage);
+</script>
+
+</body>
+</html>

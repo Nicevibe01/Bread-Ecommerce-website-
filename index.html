@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Loaf Royal — Freshly Baked Bread</title>
+ <link rel="stylesheet" href="bread.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+ <div class="nav-logo">Loaf <span>Royal</span></div>
+ <ul class="nav-links">
+ <li><a href="bread.html" class="active">Home</a></li>
+ <li><a href="#buy">Buy Now</a></li>
+ <li><a href="about.html">About Us</a></li>
+ <li><a href="contact.html">Contact Us</a></li>
+ </ul>
+ <a href="bread-cart.html" class="nav-cart" title="View Cart" style="position:relative">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+  <span id="cartBadge" style="display:none;position:absolute;top:-7px;right:-9px;background:var(--accent);color:#fff;font-size:9px;font-weight:900;min-width:17px;height:17px;border-radius:50%;align-items:center;justify-content:center;padding:0 3px">0</span>
+ </a>
+ <a href="#buy"><button class="nav-btn">Order Now</button></a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="hero-content">
+ <div class="hero-tag">Fresh · Daily · Handmade</div>
+ <h1>Every Bite is<br><span>Taste Prestigious</span></h1>
+ <p>Soft, warm, and made with love — from our oven straight to your door. Discover the finest artisan breads in Nigeria.</p>
+ <div class="hero-btns">
+ <a href="#buy" class="btn-primary">Shop Now</a>
+ <a href="about.html" class="btn-outline">Learn More</a>
+ </div>
+ </div>
+ <img src="1.jpg" alt="Fresh Bread" class="hero-img">
+</section>
+
+<div class="wrap">
+
+ <!-- BESTSELLERS LABEL + STRIP -->
+ <div class="sec-head">
+ <div>
+ <div class="sec-label">This Week</div>
+ <h2>Bestsellers</h2>
+ </div>
+ <a href="#buy">See All Products →</a>
+ </div>
+
+ <!-- AUTO SCROLL IMAGE STRIP -->
+ <div class="strip-wrap">
+ <div class="strip-track">
+ <img src="1.png" alt="Bread"><img src="2.png" alt="Bread"><img src="3.png" alt="Bread">
+ <img src="4.png" alt="Bread"><img src="5.png" alt="Bread"><img src="6.png" alt="Bread">
+ <img src="7.png" alt="Bread"><img src="8.png" alt="Bread"><img src="9.png" alt="Bread">
+ <img src="10.png" alt="Bread"><img src="11.png" alt="Bread">
+ <!-- duplicate for seamless loop -->
+ <img src="1.png" alt="Bread"><img src="2.png" alt="Bread"><img src="3.png" alt="Bread">
+ <img src="4.png" alt="Bread"><img src="5.png" alt="Bread"><img src="6.png" alt="Bread">
+ <img src="7.png" alt="Bread"><img src="8.png" alt="Bread"><img src="9.png" alt="Bread">
+ <img src="10.png" alt="Bread"><img src="11.png" alt="Bread">
+ </div>
+ </div>
+
+ <!-- ABOUT INTRO -->
+ <div style="text-align:center;max-width:600px;margin:0 auto 56px;padding-top:8px">
+ <div class="sec-label">Our Story</div>
+ <h2 style="font-family:'Playfair Display',serif;font-size:clamp(22px,3vw,30px);font-weight:700;letter-spacing:-.02em;margin-bottom:14px">Freshly Baked, Just for You</h2>
+ <p style="color:#7a6a55;font-size:14px;line-height:1.8">
+ Welcome to Loaf Royal! Every loaf is baked daily with love and care to bring the perfect taste and freshness straight to your table. From soft, fluffy coconut bread to rich, indulgent chocolate bread, we have something for every craving.
+ </p>
+ </div>
+
+ <!-- SHOP BY CATEGORY -->
+ <div class="sec-head" style="padding-top:0">
+ <div>
+ <div class="sec-label">Browse</div>
+ <h2>Shop By Category</h2>
+ </div>
+ </div>
+ <div class="cat-grid">
+ <div class="cat-card">
+ <img src="3.png" alt="Sweet Breads" class="cat-card-img">
+ <div class="cat-card-body">
+ <div class="cat-card-name">Sweet Breads</div>
+ <div class="cat-card-desc">Coconut, Chocolate, Banana — rich flavors baked fresh daily.</div>
+ <div class="cat-card-link">View Collection →</div>
+ </div>
+ </div>
+ <div class="cat-card">
+ <img src="10.png" alt="Specialty Breads" class="cat-card-img">
+ <div class="cat-card-body">
+ <div class="cat-card-name">Specialty Breads</div>
+ <div class="cat-card-desc">Wholegrain, seeded, and artisan loaves for the health-conscious.</div>
+ <div class="cat-card-link">View Collection →</div>
+ </div>
+ </div>
+ <div class="cat-card">
+ <img src="5.png" alt="Classic Breads" class="cat-card-img">
+ <div class="cat-card-body">
+ <div class="cat-card-name">Classic Breads</div>
+ <div class="cat-card-desc">Butter bread, sandwich loaves, and everyday family favorites.</div>
+ <div class="cat-card-link">View Collection →</div>
+ </div>
+ </div>
+ </div>
+
+ <!-- PRODUCT GRID -->
+ <div class="sec-head" id="buy">
+ <div>
+ <div class="sec-label">Available Now</div>
+ <h2>Featured Products</h2>
+ </div>
+ </div>
+ <div class="products-grid">
+
+ <div class="prod-card">
+ <img src="1.png" alt="Butter Bread" class="prod-card-img">
+ <div class="prod-card-body">
+ <div class="prod-card-tag">Bestseller</div>
+ <div class="prod-card-name">Butter Bread</div>
+ <div class="prod-card-price">₦800</div>
+ <button class="prod-card-btn">Add to Cart</button>
+ </div>
+ </div>
+
+ <div class="prod-card">
+ <img src="2.png" alt="Chocolate Bread" class="prod-card-img">
+ <div class="prod-card-body">
+ <div class="prod-card-tag">Popular</div>
+ <div class="prod-card-name">Chocolate Bread</div>
+ <div class="prod-card-price">₦1,000</div>
+ <button class="prod-card-btn">Add to Cart</button>
+ </div>
+ </div>
+
+ <div class="prod-card">
+ <img src="3.png" alt="Coconut Bread" class="prod-card-img">
+ <div class="prod-card-body">
+ <div class="prod-card-tag">Classic</div>
+ <div class="prod-card-name">Coconut Bread</div>
+ <div class="prod-card-price">₦800</div>
+ <button class="prod-card-btn">Add to Cart</button>
+ </div>
+ </div>
+
+ <div class="prod-card">
+ <img src="4.png" alt="Special Bread" class="prod-card-img">
+ <div class="prod-card-body">
+ <div class="prod-card-tag">Special</div>
+ <div class="prod-card-name">Special Bread</div>
+ <div class="prod-card-price">₦1,000</div>
+ <button class="prod-card-btn">Add to Cart</button>
+ </div>
+ </div>
+
+ <div class="prod-card">
+ <img src="5.png" alt="Sandwich Loaf" class="prod-card-img">
+ <div class="prod-card-body">
+ <div class="prod-card-tag">Family</div>
+ <div class="prod-card-name">Sandwich Loaf</div>
+ <div class="prod-card-price">₦900</div>
+ <button class="prod-card-btn">Add to Cart</button>
+ </div>
+ </div>
+
+ <div class="prod-card">
+ <img src="6.png" alt="Garlic Herb Bread" class="prod-card-img">
+ <div class="prod-card-body">
+ <div class="prod-card-tag">New</div>
+ <div class="prod-card-name">Garlic Herb Bread</div>
+ <div class="prod-card-price">₦950</div>
+ <button class="prod-card-btn">Add to Cart</button>
+ </div>
+ </div>
+
+ <div class="prod-card">
+ <img src="7.png" alt="Braided Bread" class="prod-card-img">
+ <div class="prod-card-body">
+ <div class="prod-card-tag">Artisan</div>
+ <div class="prod-card-name">Braided Bread</div>
+ <div class="prod-card-price">₦1,100</div>
+ <button class="prod-card-btn">Add to Cart</button>
+ </div>
+ </div>
+
+ <div class="prod-card">
+ <img src="8.png" alt="Milk Buns" class="prod-card-img">
+ <div class="prod-card-body">
+ <div class="prod-card-tag">Soft</div>
+ <div class="prod-card-name">Milk Buns</div>
+ <div class="prod-card-price">₦700</div>
+ <button class="prod-card-btn">Add to Cart</button>
+ </div>
+ </div>
+
+ <div class="prod-card">
+ <img src="9.png" alt="Rustic Round" class="prod-card-img">
+ <div class="prod-card-body">
+ <div class="prod-card-tag">Rustic</div>
+ <div class="prod-card-name">Rustic Round</div>
+ <div class="prod-card-price">₦750</div>
+ <button class="prod-card-btn">Add to Cart</button>
+ </div>
+ </div>
+
+ <div class="prod-card">
+ <img src="10.png" alt="Seeded Loaf" class="prod-card-img">
+ <div class="prod-card-body">
+ <div class="prod-card-tag">Healthy</div>
+ <div class="prod-card-name">Seeded Loaf</div>
+ <div class="prod-card-price">₦1,000</div>
+ <button class="prod-card-btn">Add to Cart</button>
+ </div>
+ </div>
+
+ <div class="prod-card">
+ <img src="11.png" alt="Wholegrain Bread" class="prod-card-img">
+ <div class="prod-card-body">
+ <div class="prod-card-tag">Healthy</div>
+ <div class="prod-card-name">Wholegrain Bread</div>
+ <div class="prod-card-price">₦1,000</div>
+ <button class="prod-card-btn">Add to Cart</button>
+ </div>
+ </div>
+
+ <div class="prod-card">
+ <img src="2.png" alt="Banana Bread" class="prod-card-img">
+ <div class="prod-card-body">
+ <div class="prod-card-tag">Sweet</div>
+ <div class="prod-card-name">Banana Bread</div>
+ <div class="prod-card-price">₦950</div>
+ <button class="prod-card-btn">Add to Cart</button>
+ </div>
+ </div>
+
+ </div>
+
+ <!-- PROMO BANNER -->
+ <div class="promo">
+ <div class="sec-label">Why Choose Us</div>
+ <h2>Experience the Loaf Royal Difference</h2>
+ <p>Our breads are made using the finest ingredients, ensuring that each bite is soft, flavorful, and utterly satisfying. Ordering is easy — browse, pick, and enjoy!</p>
+ <div class="features">
+ <div class="feat">
+ <div class="feat-icon"></div>
+ <div class="feat-title">Free Delivery</div>
+ <div class="feat-desc">Get your fresh bread delivered to your doorstep at no extra cost on orders above ₦3,000.</div>
+ </div>
+ <div class="feat">
+ <div class="feat-icon"></div>
+ <div class="feat-title">Quality Ingredients</div>
+ <div class="feat-desc">We use only the finest flour, butter, and natural flavors — never compromise on taste.</div>
+ </div>
+ <div class="feat">
+ <div class="feat-icon">️</div>
+ <div class="feat-title">Baked Fresh Daily</div>
+ <div class="feat-desc">Every loaf is baked the same morning. No stored bread — always fresh from our oven.</div>
+ </div>
+ </div>
+ <a href="#buy" class="btn-primary">Shop Now</a>
+ </div>
+
+ <!-- REVIEWS -->
+ <div class="reviews-title">What Our Customers Are Saying</div>
+ <div class="reviews-sub">Read reviews from our happy customers who love our freshly baked breads!</div>
+ <div class="reviews-grid">
+
+ <div class="review-card">
+ <div class="review-top">
+ <img src="42.png" alt="Adebayo" class="review-avatar">
+ <div>
+ <div class="review-name">Adebayo Olamilekan</div>
+ <div class="review-stars"></div>
+ </div>
+ </div>
+ <div class="review-text">"This is the best bread I have ever tasted. Absolutely amazing quality and freshness!"</div>
+ </div>
+
+ <div class="review-card">
+ <div class="review-top">
+ <img src="43.png" alt="Faith" class="review-avatar">
+ <div>
+ <div class="review-name">Faith Deborah</div>
+ <div class="review-stars"></div>
+ </div>
+ </div>
+ <div class="review-text">"I buy this every weekend — my whole family loves it. The coconut bread is a favourite!"</div>
+ </div>
+
+ <div class="review-card">
+ <div class="review-top">
+ <img src="41.png" alt="Samuel" class="review-avatar">
+ <div>
+ <div class="review-name">Samuel Ayomide</div>
+ <div class="review-stars"></div>
+ </div>
+ </div>
+ <div class="review-text">"Highly recommend the coconut bread. Great quality, soft texture, and perfect taste every time."</div>
+ </div>
+
+ </div>
+
+</div><!-- /wrap -->
+
+<!-- FOOTER -->
+<footer>
+ <div class="footer-inner">
+ <div>
+ <div class="footer-brand">Loaf <span>Royal</span></div>
+ <div class="footer-tagline">Fresh bread, daily joy. Soft, warm, and made with love — delivered to your door.</div>
+ <div class="footer-social">
+ <a href="tel:+2347068923676"><img src="a.png" alt="Phone"></a>
+ <a href="https://wa.me/2347068923676" target="_blank"><img src="b.png" alt="WhatsApp"></a>
+ <a href="#"><img src="c.png" alt="Instagram"></a>
+ </div>
+ </div>
+ <div class="footer-col">
+ <h4>Navigation</h4>
+ <ul>
+ <li><a href="bread.html">Home</a></li>
+ <li><a href="#buy">Buy Now</a></li>
+ <li><a href="about.html">About Us</a></li>
+ <li><a href="contact.html">Contact Us</a></li>
+ </ul>
+ </div>
+ <div class="footer-col">
+ <h4>Our Breads</h4>
+ <ul>
+ <li><a href="#buy">Butter Bread</a></li>
+ <li><a href="#buy">Chocolate Bread</a></li>
+ <li><a href="#buy">Coconut Bread</a></li>
+ <li><a href="#buy">Special Bread</a></li>
+ <li><a href="#buy">Banana Bread</a></li>
+ </ul>
+ </div>
+ </div>
+ <div class="footer-bottom">Loaf Royal &copy; 2025 — All rights reserved</div>
+</footer>
+
+<script>
+ /* ── CART INTEGRATION ── */
+ const PRODUCTS = [
+  { id:1,  name:'Butter Bread',      price:800  },
+  { id:2,  name:'Chocolate Bread',   price:1000 },
+  { id:3,  name:'Coconut Bread',     price:800  },
+  { id:4,  name:'Special Bread',     price:1000 },
+  { id:5,  name:'Sandwich Loaf',     price:900  },
+  { id:6,  name:'Garlic Herb Bread', price:950  },
+  { id:7,  name:'Braided Bread',     price:1200 },
+  { id:8,  name:'Banana Bread',      price:1000 },
+  { id:9,  name:'Whole Wheat Loaf',  price:900  },
+  { id:10, name:'Raisin Bread',      price:850  },
+  { id:11, name:'Sourdough Loaf',    price:1100 },
+ ];
+
+ function getCart(){ return JSON.parse(localStorage.getItem('loaf_cart')||'[]'); }
+ function saveCart(c){ localStorage.setItem('loaf_cart', JSON.stringify(c)); updateBadge(); }
+
+ function updateBadge(){
+  const total = getCart().reduce((s,i)=>s+i.qty,0);
+  const badge = document.getElementById('cartBadge');
+  if(!badge) return;
+  if(total > 0){
+   badge.textContent = total;
+   badge.style.display = 'flex';
+  } else {
+   badge.style.display = 'none';
+  }
+ }
+
+ function showToast(msg){
+  let t = document.getElementById('lr-toast');
+  if(!t){
+   t = document.createElement('div');
+   t.id = 'lr-toast';
+   Object.assign(t.style, {
+    position:'fixed',bottom:'24px',right:'24px',zIndex:'9999',
+    background:'#1a1207',color:'#fff',fontSize:'13px',fontWeight:'600',
+    padding:'12px 20px',borderRadius:'12px',
+    boxShadow:'0 8px 24px rgba(0,0,0,.2)',
+    transform:'translateY(60px)',opacity:'0',
+    transition:'all .35s cubic-bezier(.16,1,.3,1)',
+    pointerEvents:'none',maxWidth:'260px',fontFamily:'DM Sans,sans-serif'
+   });
+   document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.transform = 'translateY(0)';
+  t.style.opacity = '1';
+  clearTimeout(t._timer);
+  t._timer = setTimeout(()=>{
+   t.style.transform = 'translateY(60px)';
+   t.style.opacity = '0';
+  }, 2600);
+ }
+
+ document.querySelectorAll('.prod-card-btn').forEach((btn, idx) => {
+  btn.addEventListener('click', function() {
+   const card = this.closest('.prod-card');
+   const name = card?.querySelector('.prod-card-name')?.textContent?.trim();
+   const priceStr = card?.querySelector('.prod-card-price')?.textContent||'0';
+   const price = parseInt(priceStr.replace(/[^0-9]/g,''));
+   const img = card?.querySelector('.prod-card-img')?.src || '';
+
+   /* match to product list */
+   const product = PRODUCTS.find(p => p.name === name) ||
+    { id: 1000 + idx, name, price, img: img.split('/').pop() };
+
+   const cart = getCart();
+   const existing = cart.find(i => i.id === product.id);
+   if(existing){ existing.qty += 1; }
+   else { cart.push({ ...product, img: img.split('/').pop(), qty:1 }); }
+   saveCart(cart);
+
+   /* visual feedback */
+   const orig = this.textContent;
+   this.textContent = 'Added ✓';
+   this.style.background = '#2a7a2a';
+   setTimeout(()=>{ this.textContent = orig; this.style.background=''; }, 1400);
+
+   showToast('✓ ' + (name||'Item') + ' added to cart!');
+  });
+ });
+
+ /* init badge on load */
+ document.addEventListener('DOMContentLoaded', updateBadge);
+</script>
+</body>
+</html>
